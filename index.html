@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexCart — Modern Storefront</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Apex<span>Cart</span></a>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search products..." />
+      </div>
+
+      <button class="cart-btn" id="openCartBtn" aria-label="Open Cart">
+        Cart <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>Everyday Gear, Built to Last</h1>
+      <p>Clean design, reliable performance, and fast doorstep delivery.</p>
+      <a href="#catalog" class="btn-primary">Shop Collection</a>
+    </div>
+  </section>
+
+  <main class="container main-section" id="catalog">
+    <div class="filter-bar" id="categoryFilters">
+      <button class="filter-btn active" data-category="All">All</button>
+      <button class="filter-btn" data-category="Audio">Audio</button>
+      <button class="filter-btn" data-category="Workspace">Workspace</button>
+      <button class="filter-btn" data-category="Accessories">Accessories</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <button class="close-btn" id="closeCartBtn" aria-label="Close Cart">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="drawer-footer">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <button class="btn-primary btn-full" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Simple Checkout Modal -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close-btn modal-close" id="closeModalBtn">×</button>
+      <h2>Demo Checkout</h2>
+      <p class="modal-sub">Portfolio prototype — no real charge is made.</p>
+      <form id="checkoutForm">
+        <label>
+          Full Name
+          <input type="text" required placeholder="Ali Raza" />
+        </label>
+        <label>
+          Shipping Address
+          <input type="text" required placeholder="Street 12, Sector F-8, Islamabad" />
+        </label>
+        <button type="submit" class="btn-primary btn-full">Place Demo Order</button>
+      </form>
+      <div class="order-success" id="orderSuccess" hidden>
+        <h3>Order Confirmed!</h3>
+        <p>Your demo order has been placed. Thank you for testing this prototype.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
